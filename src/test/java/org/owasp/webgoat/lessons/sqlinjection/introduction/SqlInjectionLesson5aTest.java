@@ -30,6 +30,10 @@ public class SqlInjectionLesson5aTest extends LessonTest {
         .andExpect(jsonPath("$.output", containsString("<p>USERID, FIRST_NAME")));
   }
 
+  /**
+   * This test is disabled because it is not relevant for the current lesson implementation.
+   * TODO: Remove this test once the functionality is properly implemented.
+   */
   @Disabled
   @Test
   public void unknownAccount() throws Exception {
