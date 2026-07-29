@@ -125,6 +125,7 @@ public class SqlInjectionLesson10b implements AssignmentEndpoint {
       this.contents = contents;
     }
 
+    @Override
     public CharSequence getCharContent(boolean ignoreEncodingErrors) throws IOException {
       return contents;
     }
