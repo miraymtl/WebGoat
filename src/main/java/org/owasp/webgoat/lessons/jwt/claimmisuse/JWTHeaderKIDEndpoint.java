@@ -80,7 +80,7 @@ public class JWTHeaderKIDEndpoint implements AssignmentEndpoint {
                         } catch (SQLException e) {
                           errorMessage[0] = e.getMessage();
                         }
-                        return null;
+                        return new byte[0];
                       }
                     })
                 .parseClaimsJws(token);
