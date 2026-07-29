@@ -76,7 +76,7 @@ public class StoredXssComments implements AssignmentEndpoint {
       @RequestBody String commentStr, @CurrentUsername String username) {
     Comment comment = parseJson(commentStr);
 
-    List<Comment> comments = userComments.getOrDefault(username, new ArrayList<>());
+    List<Comment> userCommentsList = userComments.getOrDefault(username, new ArrayList<>());
     comment.setDateTime(LocalDateTime.now().format(fmt));
     comment.setUser(username);
 
