@@ -66,7 +66,7 @@ public class LessonTemplateResolver extends FileTemplateResolver {
       log.error(
           "Unable to find lesson HTML: '{}', does the name of HTML file name match the lesson class name?",
           templateName);
-      return null;
+      return new byte[0];
     }
   }
 }
