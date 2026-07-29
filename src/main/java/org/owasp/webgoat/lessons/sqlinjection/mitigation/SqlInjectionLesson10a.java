@@ -40,7 +40,7 @@ public class SqlInjectionLesson10a implements AssignmentEndpoint {
     int position = 0;
     boolean completed = false;
     for (String input : userInput) {
-      if (input.toLowerCase().contains(this.results[position].toLowerCase())) {
+      if (input.toLowerCase().contains(results[position].toLowerCase())) {
         completed = true;
       } else {
         return failed(this).build();
