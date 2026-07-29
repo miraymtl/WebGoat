@@ -14,18 +14,17 @@ import org.junit.jupiter.api.Test;
 
 public class VulnerableComponentsLessonTest {
 
-  String strangeContact =
-      "<contact class='dynamic-proxy'>\n"
-          + "<interface>org.owasp.webgoat.lessons.vulnerablecomponents.Contact</interface>\n"
-          + "  <handler class='java.beans.EventHandler'>\n"
-          + "    <target class='java.lang.ProcessBuilder'>\n"
-          + "      <command>\n"
-          + "        <string>calc.exe</string>\n"
-          + "      </command>\n"
-          + "    </target>\n"
-          + "    <action>start</action>\n"
-          + "  </handler>\n"
-          + "</contact>";
+  String strangeContact = "<contact class='dynamic-proxy'>\n"
+      + "<interface>org.owasp.webgoat.lessons.vulnerablecomponents.Contact</interface>\n"
+      + "  <handler class='java.beans.EventHandler'>\n"
+      + "    <target class='java.lang.ProcessBuilder'>\n"
+      + "      <command>\n"
+      + "        <string>calc.exe</string>\n"
+      + "      </command>\n"
+      + "    </target>\n"
+      + "    <action>start</action>\n"
+      + "  </handler>\n"
+      + "</contact>";
   String contact = "<contact>\n" + "</contact>";
 
   @Test
