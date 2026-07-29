@@ -45,6 +45,7 @@ public class ProfileUploadFix extends ProfileUploadBase {
 
   @GetMapping("/PathTraversal/profile-picture-fix")
   @ResponseBody
+  @Override
   public ResponseEntity<?> getProfilePicture(@CurrentUsername String username) {
     return super.getProfilePicture(username);
   }
