@@ -14,6 +14,9 @@ import java.io.Serializable;
 import java.util.Base64;
 
 public class SerializationHelper {
+    private SerializationHelper() {
+        // Private constructor to prevent instantiation
+    }
 
   private static final char[] hexArray = "0123456789ABCDEF".toCharArray();
 
