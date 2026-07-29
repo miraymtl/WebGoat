@@ -35,8 +35,7 @@ public class TokenTest {
             .compact();
     log.debug(token);
     Jwts.parser().setSigningKey("qwertyqwerty1234").parse(token);
-    jwt =
-        Jwts.parser()
+    Jwts.parser()
             .setSigningKeyResolver(
                 new SigningKeyResolverAdapter() {
                   @Override
