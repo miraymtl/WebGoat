@@ -25,6 +25,9 @@ import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 public class CryptoUtil {
+    private CryptoUtil() {
+        // Private constructor to prevent instantiation
+    }
 
   private static final BigInteger[] FERMAT_PRIMES = {
     BigInteger.valueOf(3),
