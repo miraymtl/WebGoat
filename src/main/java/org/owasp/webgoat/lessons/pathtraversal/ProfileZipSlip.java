@@ -76,7 +76,12 @@ public class ProfileZipSlip extends ProfileUploadBase {
       Enumeration<? extends ZipEntry> entries = zip.entries();
       while (entries.hasMoreElements()) {
         ZipEntry e = entries.nextElement();
-        File f = new File(tmpZipDirectory.toFile(), e.getName());
+        String entryName = e.getName();
+        // Prevent path traversal by ensuring the entry does not contain '..' or start with '/'
+        if (entryName.contains("..") || entryName.startsWith("/")) {
+            throw new IOException("Invalid entry name: " + entryName);
+        }
+        File f = new File(tmpZipDirectory.toFile(), entryName);
         InputStream is = zip.getInputStream(e);
         Files.copy(is, f.toPath(), StandardCopyOption.REPLACE_EXISTING);
       }
