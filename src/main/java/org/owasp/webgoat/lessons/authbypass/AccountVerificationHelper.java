@@ -30,10 +30,8 @@ public class AccountVerificationHelper {
   // this is to aid feedback in the attack process and is not intended to be part of the
   // 'vulnerable' code
   public boolean didUserLikelylCheat(HashMap<String, String> submittedAnswers) {
-    boolean likely = false;
-
     if (submittedAnswers.size() == secQuestionStore.get(verifyUserId).size()) {
-      likely = true;
+      return true;
     }
 
     if ((submittedAnswers.containsKey("secQuestion0")
@@ -44,12 +42,10 @@ public class AccountVerificationHelper {
             && submittedAnswers
                 .get("secQuestion1")
                 .equals(secQuestionStore.get(verifyUserId).get("secQuestion1")))) {
-      likely = true;
+      return true;
     } else {
-      likely = false;
+      return false;
     }
-
-    return likely;
   }
 
   // end of cheating check ... the method below is the one of real interest. Can you find the flaw?
