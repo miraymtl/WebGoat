@@ -68,7 +68,7 @@ public class MissingFunctionACUsers {
       return ResponseEntity.ok(
           userRepository.findAllUsers().stream()
               .map(user -> new DisplayUser(user, PASSWORD_SALT_ADMIN))
-              .collect(Collectors.toList()));
+              .toList());
     }
     return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
   }
