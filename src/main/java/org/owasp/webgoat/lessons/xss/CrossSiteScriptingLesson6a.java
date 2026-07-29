@@ -25,10 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
       "xss-reflected-6a-hint-4"
     })
 public class CrossSiteScriptingLesson6a implements AssignmentEndpoint {
-  private final LessonSession userSessionData;
-
-  public CrossSiteScriptingLesson6a(LessonSession userSessionData) {
-    this.userSessionData = userSessionData;
+  public CrossSiteScriptingLesson6a() {
   }
 
   @PostMapping("/CrossSiteScripting/attack6a")
