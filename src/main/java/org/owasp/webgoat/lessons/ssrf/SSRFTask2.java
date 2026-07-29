@@ -36,7 +36,7 @@ public class SSRFTask2 implements AssignmentEndpoint {
       try (InputStream in = new URL(url).openStream()) {
         html =
             new String(in.readAllBytes(), StandardCharsets.UTF_8)
-                .replaceAll("\n", "<br>"); // Otherwise the \n gets escaped in the response
+                .replace("\n", "<br>"); // Otherwise the \n gets escaped in the response
       } catch (MalformedURLException e) {
         return getFailedResult(e.getMessage());
       } catch (IOException e) {
