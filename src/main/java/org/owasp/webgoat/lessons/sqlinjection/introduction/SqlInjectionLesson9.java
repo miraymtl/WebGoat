@@ -112,7 +112,7 @@ public class SqlInjectionLesson9 implements AssignmentEndpoint {
   }
 
   private ResultSet getEmployeesDataOrderBySalaryDesc(Connection connection) throws SQLException {
-    String query = "SELECT * FROM employees ORDER BY salary DESC";
+    String query = "SELECT salary FROM employees ORDER BY salary DESC";
     Statement statement = connection.createStatement(TYPE_SCROLL_SENSITIVE, CONCUR_UPDATABLE);
     return statement.executeQuery(query);
   }
