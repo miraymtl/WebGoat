@@ -19,8 +19,13 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class CSRFGetFlag {
 
-  @Autowired LessonSession userSessionData;
-  @Autowired private PluginMessages pluginMessages;
+  private final LessonSession userSessionData;
+  private final PluginMessages pluginMessages;
+
+  public CSRFGetFlag(LessonSession userSessionData, PluginMessages pluginMessages) {
+    this.userSessionData = userSessionData;
+    this.pluginMessages = pluginMessages;
+  }
 
   @PostMapping(
       path = "/csrf/basic-get-flag",
