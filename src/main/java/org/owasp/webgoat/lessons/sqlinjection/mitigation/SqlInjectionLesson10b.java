@@ -96,7 +96,6 @@ public class SqlInjectionLesson10b implements AssignmentEndpoint {
     Iterable fileObjects = Arrays.asList(javaObjectFromString);
     JavaCompiler.CompilationTask task =
         compiler.getTask(null, fileManager, diagnosticsCollector, null, null, fileObjects);
-    Boolean result = task.call();
     List<Diagnostic> diagnostics = diagnosticsCollector.getDiagnostics();
     return diagnostics;
   }
