@@ -55,6 +55,7 @@ public class MD5 {
           System.err.println(x.getMessage());
         }
       }
+      System.out.flush();
     }
   }
 
