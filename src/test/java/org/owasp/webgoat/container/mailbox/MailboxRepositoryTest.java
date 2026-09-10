@@ -35,7 +35,10 @@ public class MailboxRepositoryTest {
     email.setSender("test@test.com");
     email.setContents("test");
     email.setRecipient("someone@webgoat.org");
-    mailboxRepository.save(email);
+    Email savedEmail = mailboxRepository.save(email);
+    
+    assertThat(savedEmail).isNotNull();
+    assertThat(savedEmail.getId()).isNotNull();
   }
 
   @Test

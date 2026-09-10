@@ -43,9 +43,11 @@ public class VulnerableComponentsLessonTest {
     xstream.setClassLoader(Contact.class.getClassLoader());
     xstream.alias("contact", ContactImpl.class);
     xstream.ignoreUnknownElements();
+    boolean exceptionCaught = false;
     try {
       ((Contact) xstream.fromXML(strangeContact)).getFirstName();
     } catch (Throwable t) {
+      exceptionCaught = true;
       Throwable c = t;
       int i = 0;
       while (c != null && i < 10) {
@@ -54,6 +56,7 @@ public class VulnerableComponentsLessonTest {
         i++;
       }
     }
+    assertThat(exceptionCaught).isTrue();
   }
 
   @Test
