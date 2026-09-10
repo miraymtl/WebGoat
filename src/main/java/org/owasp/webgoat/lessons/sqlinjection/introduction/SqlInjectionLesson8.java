@@ -54,10 +54,9 @@ public class SqlInjectionLesson8 implements AssignmentEndpoint {
             + "'";
 
     try (Connection connection = dataSource.getConnection()) {
-      try {
-        Statement statement =
+      try (Statement statement =
             connection.createStatement(
-                ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_UPDATABLE);
+                ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_UPDATABLE)) {
         log(connection, query);
         ResultSet results = statement.executeQuery(query);
 
