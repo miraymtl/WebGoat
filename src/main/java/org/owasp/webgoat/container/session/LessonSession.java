@@ -16,7 +16,9 @@ public class LessonSession {
   private Map<String, Object> userSessionData = new HashMap<>();
 
   /** Default constructor initializing an empty session. */
-  public LessonSession() {}
+  public LessonSession() {
+    // Empty constructor - userSessionData is initialized inline at declaration
+  }
 
   /**
    * Retrieves the value associated with the given key.

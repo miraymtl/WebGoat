@@ -20,7 +20,9 @@ class Assignment1Test extends LessonTest {
   @Autowired private Flags flags;
 
   @BeforeEach
-  public void setup() {}
+  public void setup() {
+    // Intentionally empty - no setup required for these tests
+  }
 
   @Test
   void success() throws Exception {
