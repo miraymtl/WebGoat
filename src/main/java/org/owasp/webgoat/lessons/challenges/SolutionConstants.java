@@ -4,8 +4,12 @@
  */
 package org.owasp.webgoat.lessons.challenges;
 
-public interface SolutionConstants {
+public final class SolutionConstants {
+
+  private SolutionConstants() {
+    throw new UnsupportedOperationException("Utility class");
+  }
 
   // TODO should be random generated when starting the server
-  String PASSWORD = "!!webgoat_admin_1234!!";
+  public static final String PASSWORD = "!!webgoat_admin_1234!!";
 }
